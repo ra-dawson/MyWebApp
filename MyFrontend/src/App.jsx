@@ -1,26 +1,20 @@
-import { useEffect, useState } from 'react';
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./home.jsx";
+import Signup from "./Signup.jsx";
 
 function App() {
-  const [tasks, setTasks] = useState([]);
-
-  useEffect(() => {
-    // Fetching data from the .NET backend
-    fetch('http://localhost:5161/api/tasks')
-      .then(res => res.json())
-      .then(data => setTasks(data))
-      .catch(err => console.error("Backend not running?", err));
-  }, []);
-
   return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
-      <h1>My Tasks</h1>
+    <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
       <ul>
-        {tasks.map(task => (
-          <li key={task.id}>
-            {task.title} {task.isCompleted ? '✅' : '⏳'}
-          </li>
-        ))}
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/">Help</Link></li>
+        <li><Link to="/signup">Log in</Link></li>
       </ul>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/signup" element={<Signup />} />
+      </Routes>
     </div>
   );
 }
